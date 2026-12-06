@@ -2143,3 +2143,7 @@ def telegram_webhook():
     update = types.Update.de_json(json_str)
     bot.process_new_updates([update])
     return "OK", 200
+if __name__ == "__main__":
+    ensure_db()
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
